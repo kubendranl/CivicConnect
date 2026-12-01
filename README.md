@@ -30,12 +30,12 @@ py -m venv .venv
 Open http://127.0.0.1:8000
 
 If PowerShell blocks activation, use the commands above directly; activation is not required.
-
 ## Administrator setup
 
-Administrator credentials must be configured using environment variables:
-- username :  admin
-- pass : admin@123
+Administrator credentials are configured using private environment variables:
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+
 Never publish administrator credentials in this repository.
 
 ## Important
