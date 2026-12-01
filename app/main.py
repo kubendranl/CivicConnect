@@ -1,8 +1,8 @@
 from datetime import datetime
 from pathlib import Path
+import os
 import shutil
 import uuid
-
 from fastapi import FastAPI, Request, Form, UploadFile, File, HTTPException
 from fastapi.responses import RedirectResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -11,10 +11,19 @@ from fastapi.templating import Jinja2Templates
 
 from .database import initialize_database, get_connection, ROOT
 from .security import hash_password, verify_password
-
 app = FastAPI(title="CivicConnect Pro")
-app.add_middleware(SessionMiddleware, secret_key="CHANGE-THIS-SECRET-BEFORE-DEPLOYMENT-2026",
-                   same_site="lax", https_only=False)
+
+SESSION_SECRET_KEY = os.getenv("SESSION_SECRET_KEY")
+
+if not SESSION_SECRET_KEY:
+    raise RuntimeError("SESSION_SECRET_KEY environment variable is missing.")
+
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SESSION_SECRET_KEY,
+    same_site="lax",
+    https_only=True
+)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 UPLOAD_DIR = ROOT / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)

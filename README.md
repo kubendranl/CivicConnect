@@ -31,11 +31,12 @@ Open http://127.0.0.1:8000
 
 If PowerShell blocks activation, use the commands above directly; activation is not required.
 
-## Demo administrator
-- Username: `admin`
-- Password: `civicadmin123`
+## Administrator setup
 
-Change the demo password after your first login from **Admin → Change password**. This is a local classroom demo, not production-grade security.
+Administrator credentials must be configured using environment variables:
+- username :  admin
+- pass : admin@123
+Never publish administrator credentials in this repository.
 
 ## Important
 - This is a demonstration project and is not connected to any municipal/government department.
