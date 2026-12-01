@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}My Profile | CivicConnect{% endblock %}
+{% block content %}<div class="form-wrap narrow"><p class="eyebrow">ACCOUNT SETTINGS</p><h1>My profile</h1><div class="panel profile-card"><div class="avatar">{{ user.name[:1]|upper }}</div><h2>{{ user.name }}</h2><p class="muted">{{ user.email }}</p><p class="muted small-text">Member since {{ user.created_at }} · {{ report_count }} complaint(s)</p>
+<form method="post" action="/profile" class="form compact"><label>Display name<input name="name" value="{{ user.name }}" required minlength="2"></label><button class="button primary">Update profile</button></form></div></div>{% endblock %}

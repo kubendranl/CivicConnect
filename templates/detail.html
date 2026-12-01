@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ report.tracking_id }} | CivicConnect{% endblock %}
+{% block content %}<div class="detail-wrap"><a class="back" href="/">← Back to dashboard</a><div class="detail-head"><div><p class="eyebrow">COMPLAINT TRACKING</p><h1>{{ report.title }}</h1><p class="tracking">{{ report.tracking_id }}</p></div><span class="status {{ report.status|lower|replace(' ','-') }}">{{ report.status }}</span></div>
+<div class="panel detail-panel"><div class="detail-grid"><div><span>Category</span><strong>{{ report.category }}</strong></div><div><span>Area</span><strong>{{ report.area }}</strong></div><div><span>Reported</span><strong>{{ report.created_at }}</strong></div><div><span>Last updated</span><strong>{{ report.updated_at or report.created_at }}</strong></div></div>
+<div class="description-block"><h3>Problem description</h3><p>{{ report.description }}</p></div>
+{% if report.photo_name %}<div class="photo-block"><h3>Original problem photo</h3><img class="uploaded-photo" src="/uploads/{{ report.photo_name }}" alt="Original issue"></div>{% endif %}
+{% if report.resolution_photo %}<div class="photo-block"><h3>Resolution proof photo</h3><img class="uploaded-photo" src="/uploads/{{ report.resolution_photo }}" alt="Resolution proof"></div>{% endif %}
+</div>
+{% if report.status=="Resolved" and user and report.user_id==user.id %}
+<div class="panel feedback-panel"><h2>How was the resolution?</h2><p class="muted">Share feedback about the completed work.</p>
+{% if report.feedback_rating %}<p class="rating-display">Your rating: {{ "★" * report.feedback_rating }}{{ "☆" * (5-report.feedback_rating) }}</p>{% endif %}
+<form method="post" action="/report/{{ report.id }}/feedback"><label>Rating<select name="rating" required><option value="">Choose rating</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}" {% if report.feedback_rating==n %}selected{% endif %}>{{ n }} star{% if n>1 %}s{% endif %}</option>{% endfor %}</select></label><label>Comment (optional)<textarea name="comment" rows="3" maxlength="500" placeholder="Tell us about your experience">{{ report.feedback_comment or "" }}</textarea></label><button class="button primary">Save feedback</button></form></div>{% endif %}
+</div>{% endblock %}

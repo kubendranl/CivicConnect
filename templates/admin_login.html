@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Administrator Login | CivicConnect{% endblock %}
+{% block content %}<div class="form-wrap narrow"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Administrator login</h1><p class="muted">Sign in to manage community reports.</p>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form class="panel form" method="post" action="/admin/login"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="button primary">Sign in as admin</button></form></div>{% endblock %}

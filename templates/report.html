@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Report an issue | CivicConnect{% endblock %}
+{% block content %}<div class="form-wrap narrow"><p class="eyebrow">MAKE YOUR VOICE HEARD</p><h1>Report a community issue</h1><p class="muted">Share clear details and the area where the issue can be found.</p>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form class="panel form" method="post" action="/report" enctype="multipart/form-data">
+<label>Issue title<input name="title" required minlength="4" maxlength="90" placeholder="Example: Streetlight not working near park"></label>
+<label>Category<select name="category" required><option value="">Choose category</option><option>Garbage</option><option>Road Damage</option><option>Water Leakage</option><option>Streetlight</option><option>Other</option></select></label>
+<label>Area / landmark<input name="area" required minlength="2" maxlength="120" placeholder="Example: Gandhipuram, Coimbatore"></label>
+<label>Description<textarea name="description" required minlength="10" maxlength="1000" rows="5" placeholder="Explain what happened and where..."></textarea></label>
+<label>Problem photo (optional)<input type="file" name="photo" accept=".jpg,.jpeg,.png,.webp"></label><p class="hint">JPG, PNG or WEBP · Maximum 5 MB.</p>
+<button class="button primary">Submit complaint →</button></form></div>{% endblock %}

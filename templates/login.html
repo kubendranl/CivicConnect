@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}User Login | CivicConnect{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="auth-intro"><p class="eyebrow">WELCOME BACK</p><h1>Your neighbourhood matters.</h1><p>Sign in to report local issues and follow their progress.</p></div>
+<form class="panel auth-card" method="post" action="/login"><h2>User login</h2>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required placeholder="Your password"></label>
+<button class="button primary full">Sign in</button><p class="muted small-text">New to CivicConnect? <a href="/register">Create an account</a></p></form></div>
+{% endblock %}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}CivicConnect{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">C</span><span>CivicConnect</span></a>
+  <nav>
+  {% if user %}
+    <a href="/">Dashboard</a><a href="/report">Report issue</a><a href="/profile">My profile</a><a href="/logout">Logout</a>
+  {% elif is_admin %}
+    <a href="/admin">Admin dashboard</a><a href="/admin/change-password">Change password</a><a href="/admin/logout">Logout</a>
+  {% else %}
+    <a href="/login">User login</a><a href="/register">Register</a><a href="/admin/login">Admin</a>
+  {% endif %}
+  <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+  </nav>
+</header>
+<main class="container">{% block content %}{% endblock %}</main>
+<footer>© 2026 CivicConnect. All Rights Reserved. | Smart Community Issue Management System.</footer>
+<script src="/static/app.js"></script>
+</body></html>

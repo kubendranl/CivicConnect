@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}My Dashboard | CivicConnect{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">COMMUNITY ISSUE MANAGEMENT</p><h1>Make your neighbourhood <span>better, together.</span></h1><p class="hero-copy">Hello {{ user.name }}. Report a local issue and keep track of every update in one place.</p><a class="button primary" href="/report">＋ Report an issue</a></div><div class="hero-art"><div class="art-circle">🏘️</div><div class="art-note">Your community<br><strong>starts with you.</strong></div></div></section>
+<section class="stats">
+<div class="stat"><span>My reports</span><strong>{{ stats.total }}</strong></div><div class="stat"><span>Submitted</span><strong>{{ stats.submitted }}</strong></div><div class="stat"><span>In progress</span><strong>{{ stats.progress }}</strong></div><div class="stat"><span>Resolved</span><strong>{{ stats.resolved }}</strong></div>
+</section>
+<div class="section-heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h2>My complaints</h2></div></div>
+<form class="filters" method="get"><input name="q" value="{{ q }}" placeholder="Search title, area or tracking ID">
+<select name="status"><option value="">All statuses</option>{% for s in ["Submitted","In Progress","Resolved"] %}<option {% if selected_status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<select name="category"><option value="">All categories</option>{% for c in ["Garbage","Road Damage","Water Leakage","Streetlight","Other"] %}<option {% if selected_category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="button secondary">Filter</button></form>
+<div class="report-list">{% for report in reports %}
+<a class="report-card" href="/report/{{ report.id }}"><div class="category-icon">{% if report.category=="Garbage" %}🗑️{% elif report.category=="Road Damage" %}🛣️{% elif report.category=="Water Leakage" %}💧{% elif report.category=="Streetlight" %}💡{% else %}📌{% endif %}</div>
+<div class="report-main"><div class="report-title-row"><h3>{{ report.title }}</h3><span class="status {{ report.status|lower|replace(' ','-') }}">{{ report.status }}</span></div><p>{{ report.tracking_id }} · {{ report.category }} · {{ report.area }}</p><small>Updated {{ report.updated_at or report.created_at }}</small></div><span class="arrow">↗</span></a>
+{% else %}<div class="empty">No complaints match your search. <a href="/report">Submit your first report</a>.</div>{% endfor %}</div>
+{% endblock %}
